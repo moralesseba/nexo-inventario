@@ -43,8 +43,8 @@ flowchart TB
     Dev[Equipo] -->|git push| Repo[(Repositorio Git)]
     Repo --> CI[CI: lint + pruebas + build + escaneo de seguridad]
     Repo -->|tag vX.Y.Z| CD[CD: despliegue]
-    CD --> Cloud[Ambiente Cloud - Render, definido con IaC]
-    subgraph Cloud
+    CD --> App
+    subgraph CloudEnv[Ambiente Cloud - Render, definido con IaC]
       App[Contenedor: API NEXO]
       DB[(PostgreSQL - rol de mínimo privilegio)]
       App --> DB
@@ -72,7 +72,7 @@ flowchart TB
 
 - **Monitoreo/logging:** ver `docs/MONITOREO.md`. Evidencia: logs JSON en la
   consola de Render y salida de `GET /metrics`.
-- **Pruebas automatizadas:** 15 pruebas (Jest + supertest), incluidas las de
+- **Pruebas automatizadas:** 18 pruebas (Jest + supertest), incluidas las de
   `/metrics` y encabezados de seguridad; se ejecutan en el pipeline.
 - **Seguridad:** ver `docs/SEGURIDAD.md`. Evidencia: job `seguridad` del pipeline
   en verde, `security/roles.sql`, y encabezados de seguridad en las respuestas.

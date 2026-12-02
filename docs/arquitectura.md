@@ -7,8 +7,8 @@ flowchart TB
     Dev[Equipo de desarrollo] -->|git push| Repo[(Repositorio Git<br/>GitHub)]
     Repo -->|dispara| CI[CI: lint + pruebas + build]
     Repo -->|tag vX.Y.Z| CD[CD: publica imagen + despliega]
-    CD --> Cloud[Ambiente Cloud - Render<br/>definido con Terraform / IaC]
-    subgraph Cloud
+    CD --> App
+    subgraph CloudEnv[Ambiente Cloud - Render, definido con IaC]
       App[Contenedor: NEXO inventario<br/>Node.js + Express]
       DB[(PostgreSQL gestionado)]
       App --> DB

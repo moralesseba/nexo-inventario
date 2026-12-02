@@ -137,13 +137,14 @@ que fortalece la operación, la trazabilidad y la seguridad del entorno desplega
 
 - **Monitoreo y logging (3.1):** logging estructurado JSON y endpoint `/metrics`
   en formato Prometheus. Detalle en [`docs/MONITOREO.md`](docs/MONITOREO.md).
-- **Pruebas automatizadas (3.2):** 15 pruebas (Jest + supertest) ejecutadas en el
+- **Pruebas automatizadas (3.2):** 18 pruebas (Jest + supertest) ejecutadas en el
   pipeline, incluidas las de métricas y encabezados de seguridad.
 - **Seguridad DevSecOps (3.3):** mínimo privilegio en la BD
   ([`security/roles.sql`](security/roles.sql)), gestión de secretos, encabezados
   de seguridad y un **job de escaneo** en el pipeline. Detalle en
   [`docs/SEGURIDAD.md`](docs/SEGURIDAD.md).
 - **Informe de la unidad:** [`docs/INFORME.md`](docs/INFORME.md).
+- **Reflexión final del equipo:** [docs/REFLEXION.md](docs/REFLEXION.md)
 
 Prueba rápida de los nuevos endpoints en local o en la nube:
 
