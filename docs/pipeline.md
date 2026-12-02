@@ -12,12 +12,15 @@ flowchart LR
     D --> E[Pruebas automatizadas<br/>npm test]
     E --> F[Build de imagen<br/>docker build]
     F --> G{¿Todo verde?}
+    A --> S[Job de seguridad<br/>npm audit + revisión de secretos]
+    S --> G
     G -- Sí --> H[Listo para integrar / desplegar]
     G -- No --> X[Falla el pipeline<br/>bloquea el merge]
 ```
 
 **Condiciones de falla:** el pipeline se detiene y marca error si falla el
-lint, si alguna prueba no pasa, o si la imagen no se construye. Con la rama
+lint, si alguna prueba no pasa, si la imagen no se construye o si el escaneo de
+seguridad encuentra problemas. Con la rama
 `main` protegida, un pipeline en rojo impide integrar el cambio.
 
 ## Entrega Continua (CD) — `.github/workflows/cd.yml`
